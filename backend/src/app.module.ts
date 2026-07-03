@@ -50,8 +50,8 @@ import { TelegramModule } from './modules/telegram/telegram.module';
         redis: {
           host: config.get<string>('REDIS_HOST', 'localhost'),
           port: config.get<number>('REDIS_PORT', 6379),
-          password: config.get<string>('REDIS_PASSWORD'),
-          tls: config.get<boolean>('REDIS_TLS', false) ? {} : undefined,
+          password: config.get<string>('REDIS_PASSWORD') || undefined,
+          tls: config.get<string>('REDIS_TLS') === 'true' ? {} : undefined,
         },
         defaultJobOptions: {
           removeOnComplete: 100,  // keep last 100 completed jobs

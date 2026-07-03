@@ -35,9 +35,11 @@ export class ChatGateway implements OnGatewayConnection, OnGatewayDisconnect {
       
       const token = tokenString.replace('Bearer ', '').trim();
       const payload = this.jwtService.verify(token);
-      
-      client.data.user = payload;
-      this.logger.log(`[ChatGateway] Client connected: ${client.id} (User: ${payload.userId})`);
+
+      // The signed JWT carries the user id in `sub`; normalise it to `userId`
+      // so downstream handlers (join_room, send_message) can read it.
+      client.data.user = { userId: payload.sub, email: payload.email, role: payload.role };
+      this.logger.log(`[ChatGateway] Client connected: ${client.id} (User: ${payload.sub})`);
     } catch (err) {
       this.logger.warn(`[ChatGateway] Unauthorized connection attempt: ${client.id}`);
       client.disconnect();
