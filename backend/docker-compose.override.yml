@@ -1,0 +1,8 @@
+# LOCAL-ONLY override (safe to delete before submitting).
+# Remaps the host port for Redis because port 6379 is already in use by another
+# container on this machine. Internal container-to-container networking still uses
+# 6379 via the "redis" service name, so the backend is unaffected.
+services:
+  redis:
+    ports: !override
+      - "6380:6379"
