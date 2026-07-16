@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "builds": [
+    {
+      "src": "beleqet-jobs-nextjs/package.json",
+      "use": "@vercel/next"
+    }
+  ]
+}
