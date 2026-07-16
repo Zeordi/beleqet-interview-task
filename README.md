@@ -83,11 +83,9 @@ Build verified clean (22 static/SSG pages generated) at time of handoff.
 ## Deploy on Vercel
 
 The Next.js frontend lives at the **repository root** (`package.json`, `app/`, etc.).
-The NestJS API stays in `backend/` and is not deployed by Vercel.
+The NestJS API stays in `backend/` and is excluded from Vercel via `.vercelignore`.
 
-1. Import this GitHub repo into Vercel
-2. Leave **Root Directory** as `.` (repository root)
-3. Framework Preset should auto-detect as **Next.js**
-4. Do not override Install/Build/Output Directory
+`vercel.json` pins Framework to **Next.js** with root install/build commands so Vercel
+does not try to deploy the NestJS service.
 
-Then deploy. The production URL should serve the homepage at `/`.
+**Production:** https://beleqet-interview-task-lime.vercel.app
