@@ -1,2 +1,16 @@
 /backend/dist
 backend/dist
+
+# Frontend (Next.js)
+beleqet-jobs-nextjs/node_modules/
+beleqet-jobs-nextjs/.next/
+beleqet-jobs-nextjs/out/
+
+# Backend
+backend/node_modules/
+
+# Env / OS
+.env
+.env.*
+!.env.example
+.DS_Store
