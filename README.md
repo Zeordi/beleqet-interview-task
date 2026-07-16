@@ -82,17 +82,12 @@ Build verified clean (22 static/SSG pages generated) at time of handoff.
 
 ## Deploy on Vercel
 
-This repo is a monorepo (`backend/` + `beleqet-jobs-nextjs/`). The Next.js app lives in
-`beleqet-jobs-nextjs/`, not at the repository root.
+The Next.js frontend lives at the **repository root** (`package.json`, `app/`, etc.).
+The NestJS API stays in `backend/` and is not deployed by Vercel.
 
-A root `vercel.json` points Vercel’s Next.js builder at that folder so deploys work even
-when the project Root Directory is left as `.`.
+1. Import this GitHub repo into Vercel
+2. Leave **Root Directory** as `.` (repository root)
+3. Framework Preset should auto-detect as **Next.js**
+4. Do not override Install/Build/Output Directory
 
-**Recommended (dashboard) setup** when importing the GitHub repo:
-
-1. Set **Root Directory** to `beleqet-jobs-nextjs`
-2. Leave **Framework Preset** as **Next.js**
-3. Do not override Output Directory (leave default)
-
-If Root Directory is set to `beleqet-jobs-nextjs`, you can remove the root `vercel.json`
-`builds` entry — Vercel will detect the app normally from that folder.
+Then deploy. The production URL should serve the homepage at `/`.
